@@ -2,15 +2,6 @@
 What is Starlight? Starlight is a project to help you get started with a metadata driven pipeline for Microsoft Fabric. I get asked how to do this at user groups, so here is a basic version people can use or pick apart. It's other goal is to help me learn python/pyspark a bit better.
 The whole ingestion process of the source files is controlled by a json file, that is used to reference the how the pipeline work. In the json file, it controls the schema of the expected data, the table it is going to, and other items, see the section on [Metadata Setup](#metadata-setup) to see how to set it up.
 
-**Table of contents:**
- - [Released Versions](#released-versions)
- - [Coming Changes](#coming-changes)
- - [How to use Starlight](#using-starlight) 
-   - [Metadata Setup](#metadata-setup) 
-   - [Notebooks Setup](#notebooks-setup) 
- - [Data Lake Considerations](#data-lake-considerations)
- 
-
 <a id="released-versions"></a>
 ### Released Versions
 * v0.2 - So excited that it worked I released it.
