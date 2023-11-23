@@ -12,7 +12,7 @@ What is Starlight? Starlight is a project to help you get started with a metadat
 
 <a id="released-versions"></a>
 ### Released Versions
-v0.2 - So excited that it worked I released it.
+* v0.2 - So excited that it worked I released it.
 
 <a id="coming-changes"></a>
 ### Coming Changes
