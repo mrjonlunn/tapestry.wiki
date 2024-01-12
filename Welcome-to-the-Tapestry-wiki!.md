@@ -8,7 +8,7 @@ The whole ingestion process of the source files is controlled by a json file, th
 
 <a id="coming-changes"></a>
 ### Coming Changes
-* v0.3 - Adding in error handling
+* v0.3 - Adding in error handling, and update variables etc format to standard python conventions
 * v0.4 - move to yaml, it reads better than json
 * v0.5 - Add json file type support and unpacker
 * v0.6 - add raw to clean, add checker for PK's, and data quality, clean columns, and rename columns
