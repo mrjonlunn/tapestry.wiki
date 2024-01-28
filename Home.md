@@ -31,12 +31,12 @@ What does it all mean?
 ## Data Lake Considerations
 The focus will be on building an data lake schema, based on the medallion approach of Bronze, Silver and Gold. However it will be further split down into layers within medallion stage so we should expect to have:
 * Bronze
-* * Landing - Initial drop of the files into the data lake in the extracted format from the source system
-* * Raw - The raw data moved into a tabular format, based on a expected schema
+  * Landing - Initial drop of the files into the data lake in the extracted format from the source system
+  * Raw - The raw data moved into a tabular format, based on a expected schema
 * Sliver
-* * Cleaned - The raw data is taken and cleaned, for example columns renamed and data quality checks are performed
-* * Enriched - The data is added to with other data, or other logic added to it
+  * Cleaned - The raw data is taken and cleaned, for example columns renamed and data quality checks are performed
+  * Enriched - The data is added to with other data, or other logic added to it
 * Gold
-** Curated - The enriched layer is transformed in Fact and Dimension structures ready for loading into a DWH (or will be a DWH layer not data lake)
-* Semantic - A layer designed for reporting requirements, may flatten the table, or add metrics to pre calculate items before loading into Power BI or other reporting solution
+  * Curated - The enriched layer is transformed in Fact and Dimension structures ready for loading into a DWH (or will be a DWH layer not data lake)
+  * Semantic - A layer designed for reporting requirements, may flatten the table, or add metrics to pre calculate items before loading into Power BI or other reporting solution
 
