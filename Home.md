@@ -14,19 +14,6 @@ The whole ingestion process of the source files is controlled by a json file. Th
 * v0.5 - Add json ingestion file type support and unpacker
 * v0.6 - add raw to clean, add checker for PK's, and data quality, clean columns, and rename columns
 
-<a id="coming-changes"></a>
-## How to use Tapestry
-<a id="metadata-setup"></a>
-### Metadata Setup
-#### Metadata Location
-Where does this file go?
-#### Metadata Structure
-What does it all mean?
-<a id="notebooks-setup"></a>
-### Notebooks Setup
-
-
-
 <a id="data-lake-considerations"></a>
 ## Data Lake Considerations
 The focus will be on building an data lake schema, based on the medallion approach of Bronze, Silver and Gold. However it will be further split down into layers within medallion stage so we should expect to have:
