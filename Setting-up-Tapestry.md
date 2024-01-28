@@ -1,5 +1,5 @@
-# Notebook Setup
+## Notebook Setup
 
-# Folder Setup
+## Folder Setup
 
-# Metadata File Setup
+## Metadata File Setup
