@@ -1,1 +1,5 @@
-Stuff goes here
+# Notebook Setup
+
+# Folder Setup
+
+# Metadata File Setup
