@@ -15,7 +15,7 @@ The whole ingestion process of the source files is controlled by a json file. Th
 * v0.6 - add raw to clean, add checker for PK's, and data quality, clean columns, and rename columns
 
 <a id="coming-changes"></a>
-## How to use Starlight
+## How to use Tapestry
 <a id="metadata-setup"></a>
 ### Metadata Setup
 #### Metadata Location
