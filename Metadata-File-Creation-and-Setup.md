@@ -12,4 +12,159 @@ Currently the metadata file is set out in a json document and contains four sect
 * fileOptions - The values of the file options, for example the expected schema, delimiters that will be using in the validating of the data and loading the data
 * tableOptions - This sets the values of the destination table for the file being processed. It also sets values for columns to be used in partitioning of the delta table.
 
+All of these sections need to be set for the file to process. The process will fail if the expected sections and sub values are not set.
+
 ### dataset
+`
+    "dataset": {
+        "source": "testsource",
+        "entity": "testentity"
+    }`
+
+This sets the initial names of the dataset that will be processed. This will be checked against the folder structure and should match before processing. This step is just a check that this is the correct file that will be used. It is a basic check of the source and entity names to the landing folder structure and doesn't compare previous loaded values. 
+
+
+
+
+## Example JSON File
+
+{
+    "dataset": {
+        "source": "testsource",
+        "entity": "testentity"
+    },
+    "fileType": "csv",
+    "fileOptions": {
+        "header": "true",
+        "customSchema": [
+            {
+                "fieldName": "vendorID",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "tpepPickupDateTime",
+                "fieldType": "TimestampType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "tpepDropoffDateTime",
+                "fieldType": "TimestampType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "tripDistance",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "puLocationId",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "doLocationId",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "startLon",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "startLat",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "endLon",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "endLat",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "rateCodeId",
+                "fieldType": "IntegerType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "storeAndFwdFlag",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "paymentType",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "fareAmount",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "extra",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "mtaTax",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "improvementSurcharge",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "tipAmount",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "tollsAmount",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "totalAmount",
+                "fieldType": "DoubleType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "puYear",
+                "fieldType": "IntegerType()",
+                "nullable": "True"
+            },
+            {
+                "fieldName": "puMonth",
+                "fieldType": "IntegerType()",
+                "nullable": "True"
+            }
+        ],
+        "delimiter": ",",
+        "multiLine": "false",
+        "escape": "\""
+    },
+    "tableOptions": {
+        "raw": {
+            "lakehouseName": "LH_FabricPoC",
+            "layerName": "raw",
+            "tableName": "nyc_taxi",
+            "insertType": "overwrite",
+            "createTableIfNotExists": "True",
+            "partitionType": "date",
+            "partitionDateFormat": "yyyy/mm/dd",
+			"dataframePartitionColumns": "CreatedDate",
+			"tablePartitionColumns": ["PartitionYear","PartitionMonth","PartitionDay"],
+            "partitionRowSize": "1000000",
+            "businessKeys": ""
+        }
+    }
+}
