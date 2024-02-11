@@ -5,4 +5,11 @@ The expectation would be for the file to be in the following folder structure:
 * Object: Ariel
 * Structure: Files/Tempest/Ariel/tempest_ariel.json
 
-## 
+## Metadata File Structure
+Currently the metadata file is set out in a json document and contains four sections:
+* dataset - Contains the names of the domain and entity
+* fileType - The value of the file type that the dataset is and it will use that value for the loading function in the processing of the data
+* fileOptions - The values of the file options, for example the expected schema, delimiters that will be using in the validating of the data and loading the data
+* tableOptions - This sets the values of the destination table for the file being processed. It also sets values for columns to be used in partitioning of the delta table.
+
+### dataset
