@@ -15,6 +15,3 @@ In the Files folder, you need to create two folders, Processed and Failed. You d
 
 ### Metadata
 The metadata folder is were the metadata files that drive the process are stored. Like the Landing folder, they should be stored in a 'domain' and 'entity' sub-folder structure. These need to be created as part of a deployment of a new metadata file for the specific domain_entity.json object.
-
-## Metadata File Setup
-
