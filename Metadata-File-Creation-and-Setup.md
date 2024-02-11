@@ -23,6 +23,25 @@ All of these sections need to be set for the file to process. The process will f
 
 This sets the initial names of the dataset that will be processed. This will be checked against the folder structure and should match before processing. This step is just a check that this is the correct file that will be used. It is a basic check of the source and entity names to the landing folder structure and doesn't compare previous loaded values. 
 
+### fileType
+`"fileType": "csv"`
+
+This sets the value of the file type that the landing data is stored in. It will be used to drive the functions that loads the data. 
+
+### fileOptions
+
+  "fileOptions": {
+        "header": "true",
+        "customSchema": [
+            {
+                "fieldName": "vendorID",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            }...
+        ],
+        "delimiter": ",",
+        "multiLine": "false",
+        "escape": "\""
 
 
 
