@@ -1,9 +1,8 @@
 ## Notebook Setup
 The first step is to download the notebooks in the tapestry repository to your local drive.
-In the Fabric workspace you are going to use, go to 'New' then 'Import Notebook'. This will allow you to load one or multiple notebooks at a time.
+In the Fabric workspace you are going to use, go to 'New' then 'Import Notebook' at the bottom of the options. This will allow you to load one or multiple notebooks at a time.
 
-
-
+![Loading Notebooks](https://github.com/mrjonlunn/tapestry/blob/main/Wiki%20Images/LoadNotebooks.png)
 
 ## Folder Setup
 ### Landing
@@ -18,3 +17,4 @@ In the Files folder, you need to create two folders, Processed and Failed. You d
 The metadata folder is were the metadata files that drive the process are stored. Like the Landing folder, they should be stored in a 'domain' and 'entity' sub-folder structure. These need to be created as part of a deployment of a new metadata file for the specific domain_entity.json object.
 
 ## Metadata File Setup
+
