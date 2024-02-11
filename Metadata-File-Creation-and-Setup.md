@@ -15,12 +15,13 @@ Currently the metadata file is set out in a json document and contains four sect
 All of these sections need to be set for the file to process. The process will fail if the expected sections and sub values are not set.
 
 ### dataset
-`"dataset": {
+```
+"dataset": {
         "source": "testsource",
-
         "entity": "testentity"
+    }
+```
 
-    }`
 
 This sets the initial names of the dataset that will be processed. This will be checked against the folder structure and should match before processing. This step is just a check that this is the correct file that will be used. It is a basic check of the source and entity names to the landing folder structure and doesn't compare previous loaded values. 
 
