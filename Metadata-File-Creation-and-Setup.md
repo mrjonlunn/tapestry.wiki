@@ -32,7 +32,7 @@ This sets the value of the file type that the landing data is stored in. It will
 
 ### fileOptions
 
-  "fileOptions": {
+```  "fileOptions": {
         "header": "true",
         "customSchema": [
             {
@@ -44,6 +44,13 @@ This sets the value of the file type that the landing data is stored in. It will
         "delimiter": ",",
         "multiLine": "false",
         "escape": "\""
+```
+
+The file options will contain the settings for loading the file type. In this example it is a CSV file and the options are currently:
+* header - Sets a true or false value if the first row of the CSV file is the column headers.
+* customSchema - Sets the column names, the data type and if the column will allow 'null' values. This schema will be used to enforce a schema on loading the file. If it does not meet the schema, the file will be rejected and placed in the 'Failed' folder. The schema is also used to create the table, if the data is being loaded for the first time. The later parameter 'createTableIfNotExists' in the 'tableOptions' section need to be set to 'True'
+   * fieldName - can be any text value that 
+
 
 
 
