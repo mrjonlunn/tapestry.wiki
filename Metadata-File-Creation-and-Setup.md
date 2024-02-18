@@ -31,6 +31,7 @@ This sets the initial names of the dataset that will be processed. This will be 
 This sets the value of the file type that the landing data is stored in. It will be used to drive the functions that loads the data. 
 
 ### fileOptions
+The file options will contain the settings for loading the file type. In the following example, the values are for the CSV file type.
 
 ```  "fileOptions": {
         "header": "true",
@@ -45,11 +46,25 @@ This sets the value of the file type that the landing data is stored in. It will
         "multiLine": "false",
         "escape": "\""
 ```
+#### Header
 
-The file options will contain the settings for loading the file type. In this example it is a CSV file and the options are currently:
-* header - Sets a true or false value if the first row of the CSV file is the column headers.
-* customSchema - Sets the column names, the data type and if the column will allow 'null' values. This schema will be used to enforce a schema on loading the file. If it does not meet the schema, the file will be rejected and placed in the 'Failed' folder. The schema is also used to create the table, if the data is being loaded for the first time. The later parameter 'createTableIfNotExists' in the 'tableOptions' section need to be set to 'True'
-   * fieldName - can be any text value that 
+Header - Sets a true or false value if the first row of the CSV file has column names.
+
+`"header": "true"`
+
+#### customSchema
+
+CustomSchema - Sets the column names, the data types and if the column will allow 'null' values. 
+
+`"customSchema": [
+            {
+                "fieldName": "vendorID",
+                "fieldType": "StringType()",
+                "nullable": "True"
+            }`
+
+
+This schema will be used to enforce a schema on loading the file. If it does not meet the schema, the file will be rejected and placed in the 'Failed' folder. The schema is also used to create a table, if the data is being loaded for the first time. The later parameter 'createTableIfNotExists' in the 'tableOptions' section needs to be set to 'True' for the process to create the table.
 
 
 
