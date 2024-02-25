@@ -12,7 +12,8 @@ The whole ingestion process of the source files is controlled by a json file. Th
 * v0.3 - move to yaml, it reads better than json, and has stuff like multi line. Adding schema validation and remove hardcoded variables from the metadata file.
 * v0.4 - Adding in error handling, and update variables etc format to standard python conventions
 * v0.5 - Add json ingestion file type support and unpacker
-* v0.6 - add raw to clean, add checker for PK's, and data quality, clean columns, and rename columns
+* v0.6 - Add raw to clean, add checker for PK's, and data quality, clean columns, and rename columns
+* v0.7 - Add basic sql interfaces to query data from Azure SQL Database to raw
 
 <a id="data-lake-considerations"></a>
 ## Data Lake Considerations
