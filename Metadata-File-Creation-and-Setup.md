@@ -202,7 +202,7 @@ This option is used if insertType is set to 'merge' and defines which columns wi
 ## Example JSON File
 The below is an example metadata file using 
 
-{
+```{
     "dataset": {
         "source": "testsource",
         "entity": "testentity"
@@ -343,4 +343,4 @@ The below is an example metadata file using
             "mergeUpdateColumns": ""
         }
     }
-}
+}```
