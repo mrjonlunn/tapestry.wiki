@@ -81,15 +81,18 @@ CustomSchema - Sets the column names, the data types and if the column will allo
 * nullable - Can be a true or false value, to indicate if the column can contain null values
 
 #### delimiter
-The delimiter is the column seperation value in the CSV file and needs to be set here.
+The delimiter is the column separation value in the CSV file and needs to be set here.
+
 `"delimiter": ","`
 
 #### multiline
-The multiline setting is a true or false value, that indicates if the CSV file has multiline text data in it. For example, the text has carridge returns in it.
+The multiline setting is a true or false value, that indicates if the CSV file has multiline text data in it. For example, the text has carriage returns in it.
+
 `"multiLine": "false"`
 
 #### escape
-The escape character allows for including special characters within fields that would otherwise be interpreted as delimiters or control characters, and will wrap that field around with that character. By default, the normal escape character is ", which in has to be declared as \"
+The escape character allows for including special characters within fields that would otherwise be interpreted as delimiters or control characters, and will wrap that field around with that character. By default, the normal escape character is ", which in has to be declared as "/"".
+
 `"escape": "\""`
 
 ### tableOptions
@@ -116,7 +119,7 @@ The tableOptions section defines what the name is of the data lake house and tab
 #### layerName
  The layer name should align with the expected name of the data lake house. It is not used to vaildate it, it is just a reference to load the items as variables.
 
- "tableOptions": { "raw": {}}
+`"tableOptions": { "raw": {}}`
 
  Note: The current expectation is for the tableOptions to be structured in a way that each of the lake house layers will have its own section. At the moment only the raw layer has been defined, but the current expected format would be along the lines of:
 
