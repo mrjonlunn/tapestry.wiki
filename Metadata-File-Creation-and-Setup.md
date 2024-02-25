@@ -64,7 +64,7 @@ CustomSchema - Sets the column names, the data types and if the column will allo
             }`
 
 * fieldName can only contain letters (a-z, A-Z) or an underscore (_).
-* fieldType - This can contain the following as outlined in the Spark documentaion https://spark.apache.org/docs/latest/sql-ref-datatypes.html
+* fieldType - This can contain the following as outlined in the [Spark documentation](https://spark.apache.org/docs/latest/sql-ref-datatypes.html)
    * StringType: Represents string values.
    * IntegerType: Represents 32-bit integer values.
    * LongType: Represents 64-bit integer values.
