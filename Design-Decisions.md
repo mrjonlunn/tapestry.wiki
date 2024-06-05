@@ -14,4 +14,7 @@ A: It's a nice quick data source. You can if you want use a database or table in
 
 A: There is an option just to create the structure and not load the data, which is great as you can see and reference table in the SQL Endpoint. Merge also expects the table to be there when loading data. Also I'm old school, I like the object to be there before doing stuff.
 
+**Q: What's with the string to bool function?
+.
+A: I got tired of issues with users generating the config file with True and 'True' in them. I do have plans for a config file builder, that should remove that issue at some point.
  
