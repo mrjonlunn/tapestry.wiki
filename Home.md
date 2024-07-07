@@ -1,7 +1,7 @@
 ## Intro
 What is Tapestry? Tapestry is a project to help you get started with a metadata driven pipeline for Microsoft Fabric. I get asked how to do this at user groups, so here is a basic version people can use or pick apart. It's other goal is to help me learn python/pyspark a bit better.
 
-The whole ingestion process of the source files is controlled by a json file. This file is used to reference the how the pipeline process the data. It controls the schema of the expected data, the table it is going to, and other functions applied to the imported data.
+The whole ingestion process of the source files is controlled by a json file. This file is used to reference the how the pipeline processes the data. It controls the schema of the expected data, the table it is going to, and other functions applied to the imported data.
 
 <a id="released-versions"></a>
 ### Released Versions
@@ -9,10 +9,11 @@ The whole ingestion process of the source files is controlled by a json file. Th
 
 <a id="coming-changes"></a>
 ### Coming Changes
-* v0.3 - Adding in error handling, and update variables etc format to standard python conventions
-* v0.4 - move to yaml, it reads better than json, and has stuff like multi line
+* v0.3 - move to yaml, it reads better than json, and has stuff like multi line. Adding schema validation and remove hardcoded variables from the metadata file.
+* v0.4 - Adding in error handling, and update variables etc format to standard python conventions
 * v0.5 - Add json ingestion file type support and unpacker
-* v0.6 - add raw to clean, add checker for PK's, and data quality, clean columns, and rename columns
+* v0.6 - Add raw to clean, add checker for PK's, and data quality, clean columns, and rename columns
+* v0.7 - Add basic sql interfaces to query data from Azure SQL Database to raw
 
 <a id="data-lake-considerations"></a>
 ## Data Lake Considerations
