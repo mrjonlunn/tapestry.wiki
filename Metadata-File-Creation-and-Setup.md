@@ -54,7 +54,7 @@ Header - Sets a true or false value if the first row of the CSV file has column 
 
 #### customSchema
 
-CustomSchema - Sets the column names, the data types and if the column will allow 'null' values. 
+CustomSchema - Sets the column names, the data types and if the column will allow 'null' values. This custom schema will be used to enforce a schema on loading the file. If it does not meet the schema, the file will be rejected and placed in the 'Failed' folder. The schema is also used to create a table, if the data is being loaded for the first time. The later parameter 'createTableIfNotExists' in the 'tableOptions' section needs to be set to 'True' for the process to create the table.
 
 `"customSchema": [
             {
@@ -63,8 +63,122 @@ CustomSchema - Sets the column names, the data types and if the column will allo
                 "nullable": "True"
             }`
 
+* fieldName can only contain letters (a-z, A-Z) or an underscore (_).
+* fieldType - This can contain the following as outlined in the Spark documentaion https://spark.apache.org/docs/latest/sql-ref-datatypes.html
+   * StringType: Represents string values.
+   * IntegerType: Represents 32-bit integer values.
+   * LongType: Represents 64-bit integer values.
+   * DoubleType: Represents 64-bit floating-point values.
+   * FloatType: Represents 32-bit floating-point values.
+   * DecimalType: Represents arbitrary-precision decimal numbers.
+   * BooleanType: Represents boolean (true/false) values.
+   * DateType: Represents date values without a time component.
+   * TimestampType: Represents timestamp values with both date and time components.
+   * BinaryType: Represents binary data.
+   * ArrayType: Represents arrays or lists of elements.
+   * MapType: Represents key-value pairs where both the keys and values can have different data types.
+   * StructType: Represents a struct or a complex object composed of multiple fields.
+* nullable - Can be a true or false value, to indicate if the column can contain null values
 
-This schema will be used to enforce a schema on loading the file. If it does not meet the schema, the file will be rejected and placed in the 'Failed' folder. The schema is also used to create a table, if the data is being loaded for the first time. The later parameter 'createTableIfNotExists' in the 'tableOptions' section needs to be set to 'True' for the process to create the table.
+#### delimiter
+The delimiter is the column seperation value in the CSV file and needs to be set here.
+`"delimiter": ","`
+
+#### multiline
+The multiline setting is a true or false value, that indicates if the CSV file has multiline text data in it. For example, the text has carridge returns in it.
+`"multiLine": "false"`
+
+#### escape
+The escape character allows for including special characters within fields that would otherwise be interpreted as delimiters or control characters, and will wrap that field around with that character. By default, the normal escape character is ", which in has to be declared as \"
+`"escape": "\""`
+
+### tableOptions
+The tableOptions section defines what the name is of the data lake house and table that the data will be inserted into. It also contains some of the options that can be used to create a table, and set the options for it.
+
+```
+ "tableOptions": {
+        "raw": {
+            "lakehouseName": "LH_FabricPoC",
+            "layerName": "raw",
+            "tableName": "nyc_taxi",
+            "insertType": "overwrite",
+            "createTableIfNotExists": "True",
+            "partitionType": "date",
+            "partitionDateFormat": "yyyy/mm/dd",
+			"dataframePartitionColumns": "CreatedDate",
+			"tablePartitionColumns": ["PartitionYear","PartitionMonth","PartitionDay"],
+            "partitionRowSize": "1000000",
+            "businessKeys": ""
+        }
+    }
+```
+
+#### layerName
+ The layer name should align with the expected name of the data lake house. It is not used to vaildate it, it is just a reference to load the items as variables.
+
+ "tableOptions": { "raw": {}}
+
+#### lakehouseName
+
+            "lakehouseName": "LH_FabricPoC"
+
+            "layerName": "raw"
+
+            "tableName": "nyc_taxi"
+            
+            "insertType": "overwrite"
+            
+            "createTableIfNotExists": "True"
+            
+            "partitionType": "date"
+            
+            "partitionDateFormat": "yyyy/mm/dd"
+			
+            "dataframePartitionColumns": "CreatedDate"
+			
+            "tablePartitionColumns": ["PartitionYear","PartitionMonth","PartitionDay"]
+            
+            "partitionRowSize": "1000000"
+            
+            "businessKeys": ""
+
+
+
+
+
+
+Note: The current expectation is for the tableOptions to be structured in a way that each of the lake house layers will have its own section. At the moment only the raw layer has been defined, but the current expected format would be along the lines of:
+
+
+
+
+
+```
+ "tableOptions": {
+        "raw": {},
+        "clean": {},
+        "conformed": {}
+    }
+```
+
+
+
+
+ "tableOptions": {
+        "raw": {
+            "lakehouseName": "LH_FabricPoC",
+            "layerName": "raw",
+            "tableName": "nyc_taxi",
+            "insertType": "overwrite",
+            "createTableIfNotExists": "True",
+            "partitionType": "date",
+            "partitionDateFormat": "yyyy/mm/dd",
+			"dataframePartitionColumns": "CreatedDate",
+			"tablePartitionColumns": ["PartitionYear","PartitionMonth","PartitionDay"],
+            "partitionRowSize": "1000000",
+            "businessKeys": ""
+        }
+    }
 
 
 
