@@ -6,11 +6,14 @@ The expectation would be for the file to be in the following folder structure:
 * Structure: Files/Tempest/Ariel/tempest_ariel.json
 
 ## Metadata File Structure
-Currently the metadata file is set out in a json document and contains four sections:
+
+> Note: You can name the file extension yaml or yml. However the preview function in Fabric only works with yaml.
+
+Currently the metadata file is set out in a yaml document and contains four sections:
 * dataset - Contains the names of the domain and entity
-* fileType - The value of the file type that the dataset is and it will use that value for the loading function in the processing of the data
-* fileOptions - The values of the file options, for example the expected schema, delimiters that will be using in the validating of the data and loading the data
-* tableOptions - This sets the values of the destination table for the file being processed. It also sets values for columns to be used in partitioning of the delta table.
+* file_type - The value of the file type that the dataset is and it will use that value for the loading function in the processing of the data
+* file_options - The values of the file options, for example the expected schema, delimiters that will be using in the validating of the data and loading the data
+* table_options - This sets the values of the destination table for the file being processed. It also sets values for columns to be used in partitioning of the delta table.
 
 All of these sections need to be set for the file to process. The process will fail if the expected sections and sub values are not set.
 
@@ -25,32 +28,53 @@ All of these sections need to be set for the file to process. The process will f
 
 This sets the initial names of the dataset that will be processed. This will be checked against the folder structure and should match before processing. This step is just a check that this is the correct file that will be used. It is a basic check of the source and entity names to the landing folder structure and doesn't compare previous loaded values. 
 
-### fileType
-`"fileType": "csv"`
+### file_type
+`file_type: csv`
 
 This sets the value of the file type that the landing data is stored in. It will be used to drive the functions that loads the data. 
 
-### fileOptions
+### file_options
 The file options will contain the settings for loading the file type. In the following example, the values are for the CSV file type.
 
-```  "fileOptions": {
-        "header": "true",
-        "customSchema": [
-            {
-                "fieldName": "vendorID",
-                "fieldType": "StringType()",
-                "nullable": "True"
-            }...
-        ],
-        "delimiter": ",",
-        "multiLine": "false",
-        "escape": "\""
+```  file_options:
+       header: 'True'
+       delimiter: ","
+       multi_line: 'False'
+       escape: "\""
+       clean_column_names: 'False'
+       enforce_schema: 'True'
+       custom_schema:
+       - fieldName: vendorID
+         fieldType: StringType()
+         nullable: True
+
 ```
 #### Header
 
 Header - Sets a true or false value if the first row of the CSV file has column names.
 
-`"header": "true"`
+`header: 'True'`
+
+#### delimiter
+The delimiter is the column separation value in the CSV file and needs to be set here.
+
+`delimiter: ","`
+
+#### multi_line
+The multiline setting is a true or false value, that indicates if the CSV file has multiline text data in it. For example, the text has carriage returns in it.
+
+`multi_Line": 'False`
+
+#### escape
+The escape character allows for including special characters within fields that would otherwise be interpreted as delimiters or control characters, and will wrap that field around with that character. By default, the normal escape character is ", which in has to be declared as "/"".
+
+`escape: "\""`
+
+#### clean_column_names
+This will remove none alphanumeric items such from the column name, **before** comparing the custom schema. So if you define a custom schema, you need to use the cleaned names that you are expecting. This option is here as it make operations difficult for table and columns if you have items like '.' in the column names.
+
+`clean_column_names: 'False'`
+
 
 #### customSchema
 
@@ -80,20 +104,7 @@ CustomSchema - Sets the column names, the data types and if the column will allo
    * StructType: Represents a struct or a complex object composed of multiple fields.
 * nullable - Can be a true or false value, to indicate if the column can contain null values
 
-#### delimiter
-The delimiter is the column separation value in the CSV file and needs to be set here.
 
-`"delimiter": ","`
-
-#### multiline
-The multiline setting is a true or false value, that indicates if the CSV file has multiline text data in it. For example, the text has carriage returns in it.
-
-`"multiLine": "false"`
-
-#### escape
-The escape character allows for including special characters within fields that would otherwise be interpreted as delimiters or control characters, and will wrap that field around with that character. By default, the normal escape character is ", which in has to be declared as "/"".
-
-`"escape": "\""`
 
 ### tableOptions
 The tableOptions section defines what the name is of the data lake house and table that the data will be inserted into. It also contains some of the options that can be used to create a table, and set the options for it.
