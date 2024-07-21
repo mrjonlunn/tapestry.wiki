@@ -63,7 +63,7 @@ The delimiter is the column separation value in the CSV file and needs to be set
 #### multi_line
 The multiline setting is a true or false value, that indicates if the CSV file has multiline text data in it. For example, the text has carriage returns in it.
 
-`multi_Line": 'False`
+`multi_line: 'False`
 
 #### escape
 The escape character allows for including special characters within fields that would otherwise be interpreted as delimiters or control characters, and will wrap that field around with that character. By default, the normal escape character is ", which in has to be declared as "/"".
@@ -75,19 +75,21 @@ This will remove none alphanumeric items such from the column name, **before** c
 
 `clean_column_names: 'False'`
 
+#### enforce_schema
+The enforce_schema options will compare the loaded file schema with the defined schema in the custom_schema option. If there is a variance between the two, then the load of the data will be aborted.
 
-#### customSchema
+#### custom_schema
 
-CustomSchema - Sets the column names, the data types and if the column will allow 'null' values. This custom schema will be used to enforce a schema on loading the file. If it does not meet the schema, the file will be rejected and placed in the 'Failed' folder. The schema is also used to create a table, if the data is being loaded for the first time. The later parameter 'createTableIfNotExists' in the 'tableOptions' section needs to be set to 'True' for the process to create the table.
+custom_schema - Sets the column names, the data types and if the column will allow 'null' values. This custom schema can be used to enforce a schema on loading the file. (See the enforce_schema option) If it does not meet the schema, the file will be rejected and placed in the 'Failed' folder. The schema is also used to create a table, if the data is being loaded for the first time. The later parameter 'createTableIfNotExists' in the 'tableOptions' section needs to be set to 'True' for the process to create the table.
 
-`"customSchema": [
+`"custom_schema": [
             {
                 "fieldName": "vendorID",
                 "fieldType": "StringType()",
                 "nullable": "True"
             }`
 
-* fieldName can only contain letters (a-z, A-Z) or an underscore (_).
+* fieldName can only contain letters (a-z, A-Z) or an underscore (_). The option for clean_column_names will enforce this.
 * fieldType - This can contain the following as outlined in the [Spark documentation](https://spark.apache.org/docs/latest/sql-ref-datatypes.html)
    * StringType: Represents string values.
    * IntegerType: Represents 32-bit integer values.
@@ -104,75 +106,66 @@ CustomSchema - Sets the column names, the data types and if the column will allo
    * StructType: Represents a struct or a complex object composed of multiple fields.
 * nullable - Can be a true or false value, to indicate if the column can contain null values
 
-
-
-### tableOptions
-The tableOptions section defines what the name is of the data lake house and table that the data will be inserted into. It also contains some of the options that can be used to create a table, and set the options for it.
+### table_options
+The table_options section defines what the name is of the data lake house and table that the data will be inserted into. It also contains some of the options that can be used to create a table, and set the options for it.
 
 ```
- "tableOptions": {
-        "raw": {
-            "lakehouseName": "LH_FabricPoC",
-            "layerName": "raw",
-            "tableName": "nyc_taxi",
-            "insertType": "overwrite",
-            "createTableIfNotExists": "True",
-            "partitionType": "date",
-            "partitionDateFormat": "yyyy/mm/dd",
-			"dataframePartitionColumns": "CreatedDate",
-			"tablePartitionColumns": ["PartitionYear","PartitionMonth","PartitionDay"],
-            "partitionRowSize": "1000000",
-            "businessKeys": ""
-        }
-    }
+table_options:
+  raw:
+    lakehouse_name: LH_FabricPoC
+    layer_name: raw
+    table_name: nyc_taxi
+    structure_only: 'False'
+    allow_schema_drift: 'True'
+    insert_type: overwrite
+    create_table_if_not_exists: 'True'
+    partition_type: date
+    partition_date_format: yyyy
+    dataframe_partition_columns: MetaCreatedDate
+    table_partition_columns:
+    - PartitionYear
+    partition_row_size: '1000000'
+    business_keys:
+    merge_on_columns:
+    merge_update_columns:
 ```
 
-#### layerName
- The layer name should align with the expected name of the data lake house. It is not used to vaildate it, it is just a reference to load the items as variables.
+#### lakehouse_name
+The lakehouse_name should indicate which lake house the data is going to. It will be used in the query to build the connection along with the layer_name and table_name.
 
-`"tableOptions": { "raw": {}}`
+`lakehouse_name: LH_FabricPoC`
 
- Note: The current expectation is for the tableOptions to be structured in a way that each of the lake house layers will have its own section. At the moment only the raw layer has been defined, but the current expected format would be along the lines of:
+#### layer_name
+The layer name should align with the expected name of the data lake house. It is used to denote the database schema. In SQL Server, you would have "database.schema.table", however with the lake house you don't have a schema (At the time of writing this). So in this case it is part of the name. 
 
-```
- "tableOptions": {
-        "raw": {},
-        "clean": {},
-        "conformed": {}
-    }
-```
+`layer_name: raw`
 
-#### lakehouseName
-The lakehouseName should indicate which lake house the data is going to. It will be used in the query to build the connection along with the tableName
+#### table_name
+The table_name is used to set the table the data will be going into. It will be used along with the lakehouse_name and layer_name to define the query for the insertion of the data.
 
-`"lakehouseName": "LH_FabricPoC"`
+`tableName: nyc_taxi`
 
-#### tableName
-The tableName is used to set the table the data will be going into. It will be used along with the lakehouseName to define the query for the insertion of the data.
-
-`"tableName": "nyc_taxi"``
-
-#### insertType
+#### insert_type
 This sets the insert type, which can be one of three values, overwrite, append and merge.
 
-`"insertType": "overwrite"`
+`insert_type: overwrite`
 
-#### createTableIfNotExists
-This option is set to true or false if during the loading process you want the table be created if it doesn't exsit. It is used in conjection with the custom schema to define the table options, and the tablePartitionColumns option.
+#### create_table_if_not_exists
+This option is set to true or false if during the loading process you want the table be created if it doesn't exist. It is used with the custom schema to define the table options, and the table_partition_columns option.
 
-`"createTableIfNotExists": "True"`
+`create_table_if_not_exists: 'True'`
 
-#### partitionType
-The Fabric lake house uses delta tables. The tables sit on the file system and to enable quicker data operations the files are split into sections. The way this is split is called partitioing and can be defined by the user.
-Current values for the partition type is date and reference. Reference should be used for small tables and just set the file to one partition. tablePartitionColumn will partition the data on a list of column values.
+#### partition_type
+The Fabric lake house uses delta tables. The tables sit on the file system and to enable quicker data operations the files are split into sections. The way this is split is called partitioning and can be defined by the user.
+Current values for the partition type is date and reference. Reference should be used for small tables of about 1 million rows and just set the file to one partition. table_partition_column will partition the data on a list of column values.
 Note: Only a partition type of date is supported at this time.
 
-`"partitionType": "date"`
+`partition_type: date`
 
-#### partitionDateFormat
-This option is used with the partition type of date. It sets out the date format to be used in the creation of extra columns, which will then be used to drive the folder creation of the partitions. You can add you own date formats if you want to. The current ways are set out in the function 'createDatePartitions'. At the moment it will look for 'yyyy', 'mm', 'dd' in the path and create columns, 'PartitionYear', 'PartitionMonth' and 'PartitionDay'. The function will use '/' to split out these values. It will at this time support combinations of the format, so you can use for example 'yyyy/MM' or 'MM/dd'.
+#### partition_date_format
+This option is used with the partition type of date. It sets out the date format to be used in the creation of extra columns, which will then be used to drive the folder creation of the partitions. You can add you own date formats if you want to. The current ways are set out in the function 'create_date_partitions'. At the moment it will look for 'yyyy', 'mm', 'dd' in the path and create columns, 'PartitionYear', 'PartitionMonth' and 'PartitionDay'. The function will use '/' to split out these values. It will at this time support combinations of the format, so you can use for example 'yyyy/MM' or 'MM/dd'.
 
-`"partitionDateFormat": "yyyy/mm/dd"`
+`partition_date_format: yyyy/mm/dd`
 			
 #### dataframePartitionColumns
 This option defines the column to be used in the partitionDateFormat.
