@@ -16,5 +16,5 @@ A: There is an option just to create the structure and not load the data, which 
 
 **Q: What's with the string to bool function?**
 
-A: I got tired of issues with users generating the config file with True and 'True' in them. I do have plans for a config file builder, that should remove that issue at some point.
+A: I got tired of issues with users generating the config file with True and 'True' in them. I do have plans for a config file builder, that should remove that issue at some point. Better safe than badly typed.
  
